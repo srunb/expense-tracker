@@ -12,6 +12,27 @@ const refreshBtn = document.getElementById('refreshBtn');
 const categorySection = document.getElementById('categorySection');
 const categoryBreakdown = document.getElementById('categoryBreakdown');
 
+// Theme Toggle
+const themeToggle = document.getElementById('themeToggle');
+
+// Load saved theme preference
+const savedTheme = localStorage.getItem('theme');
+if (savedTheme === 'dark') {
+    document.body.classList.add('dark-theme');
+    themeToggle.textContent = '☀️';
+}
+
+// Toggle theme function
+function toggleTheme() {
+    document.body.classList.toggle('dark-theme');
+    const isDark = document.body.classList.contains('dark-theme');
+    themeToggle.textContent = isDark ? '☀️' : '🌙';
+    localStorage.setItem('theme', isDark ? 'dark' : 'light');
+}
+
+// Add event listener for theme toggle
+themeToggle.addEventListener('click', toggleTheme);
+
 // Set default date to today
 document.getElementById('date').valueAsDate = new Date();
 

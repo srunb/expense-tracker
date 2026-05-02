@@ -17,10 +17,24 @@ body {
     margin: 0 auto;
 }
 
+/* Header */
 header {
     text-align: center;
     color: white;
     margin-bottom: 30px;
+}
+
+.header-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.header-content > div {
+    text-align: center;
+    flex: 1;
 }
 
 header h1 {
@@ -31,6 +45,26 @@ header h1 {
 .subtitle {
     font-size: 1.1em;
     opacity: 0.9;
+}
+
+/* Theme Toggle Button */
+.theme-toggle {
+    background: rgba(255, 255, 255, 0.2);
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    border-radius: 50%;
+    width: 50px;
+    height: 50px;
+    font-size: 1.5em;
+    cursor: pointer;
+    transition: all 0.3s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.theme-toggle:hover {
+    background: rgba(255, 255, 255, 0.3);
+    transform: scale(1.1);
 }
 
 /* Statistics Cards */
@@ -306,6 +340,15 @@ select:focus {
     header h1 {
         font-size: 2em;
     }
+
+    .header-content {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .header-content > div {
+        text-align: center;
+    }
 }
 
 /* Loading State */
@@ -313,4 +356,85 @@ select:focus {
     text-align: center;
     padding: 20px;
     color: #666;
+}
+
+/* Dark Theme */
+body.dark-theme {
+    background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+}
+
+body.dark-theme .stat-card,
+body.dark-theme .form-container,
+body.dark-theme .category-section,
+body.dark-theme .expenses-section {
+    background: #1f2937;
+    color: #e5e7eb;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
+}
+
+body.dark-theme .stat-card h3,
+body.dark-theme .form-container h2,
+body.dark-theme .category-section h2,
+body.dark-theme .section-header h2 {
+    color: #e5e7eb;
+}
+
+body.dark-theme .stat-value {
+    color: #60a5fa;
+}
+
+body.dark-theme label {
+    color: #d1d5db;
+}
+
+body.dark-theme input[type="text"],
+body.dark-theme input[type="number"],
+body.dark-theme input[type="date"],
+body.dark-theme select {
+    background: #374151;
+    border-color: #4b5563;
+    color: #e5e7eb;
+}
+
+body.dark-theme input:focus,
+body.dark-theme select:focus {
+    border-color: #60a5fa;
+}
+
+body.dark-theme .expense-item {
+    background: #374151;
+    border-left-color: #60a5fa;
+}
+
+body.dark-theme .expense-description {
+    color: #e5e7eb;
+}
+
+body.dark-theme .expense-details {
+    color: #9ca3af;
+}
+
+body.dark-theme .expense-amount {
+    color: #60a5fa;
+}
+
+body.dark-theme .category-item {
+    background: #374151;
+    border-left-color: #60a5fa;
+}
+
+body.dark-theme .category-name {
+    color: #e5e7eb;
+}
+
+body.dark-theme .category-stats {
+    color: #9ca3af;
+}
+
+body.dark-theme .no-data {
+    color: #6b7280;
+}
+
+body.dark-theme .loading {
+    color: #9ca3af;
 }
